@@ -118,12 +118,38 @@ def score_archive(df, folder: Path = PRED) -> list[dict]:
     return rows
 
 
+def _enc(p: dict) -> str:
+    """一组选号压缩为 44 位数字串: 正向红 6 + 正向蓝 1 + 反向红 10 + 反向蓝 5, 每个两位。"""
+    nums = p["pos_red"] + [p["pos_blue"]] + p["neg_red"] + p["neg_blue"]
+    return "".join(f"{n:02d}" for n in nums)
+
+
+def build_history(df, models, trend_picks, archives) -> dict:
+    """逐期历史成绩: 三个模型在每一期的选号 (回测模拟), 有前瞻存档的期次用存档选号替换。"""
+    by = {m.name: m for m in models}
+    off, ctl = by[OFFICIAL], by[CONTROL]
+    tp = {t: (pr, pb) for t, pr, pb in trend_picks}
+    rows = []
+    for t in sorted(tp):
+        r = df.iloc[t]
+        draw = "".join(f"{int(r[f'r{i}']):02d}" for i in range(1, 7)) + f"{int(r['blue']):02d}"
+        enc, src = [], ""
+        for key, fn in (("o", lambda: off.predict(t)), ("c", lambda: ctl.predict(t)), ("t", lambda: tp[t])):
+            a = archives[key].get(r["issue"])
+            if a:
+                enc.append(_enc(a["picks"])); src += "p"
+            else:
+                enc.append(_enc(picks(*fn()))); src += "b"
+        rows.append([r["issue"], r["date"], draw, *enc, src])
+    return {"fields": ["issue", "date", "draw", "official", "control", "trend", "src"], "rows": rows}
+
+
 def main(refetch: bool = True) -> None:
     if refetch:
         fetch.main()
     df = load(str(ROOT / "data" / "draws.csv"))
     R, B = matrices(df)
-    results, meta, *_ = backtest.run()
+    results, meta, bt_models, _ = backtest.run()
     aud = audit.run()
     pred, others = make_prediction(df, R, B)
     new = archive(pred)
@@ -134,6 +160,11 @@ def main(refetch: bool = True) -> None:
     tpred = make_trend(df)
     archive(tpred, TREND_DIR)
     trend_next = json.loads((TREND_DIR / f"{tpred['issue']}.json").read_text())
+    tbt = trend.trend_backtest(keep_picks=True)
+    tpicks = tbt.pop("_picks")
+    arch = {k: {p.stem: json.loads(p.read_text()) for p in d.glob("*.json")}
+            for k, d in (("o", PRED), ("c", CTRL), ("t", TREND_DIR))}
+    hist = build_history(df, bt_models, tpicks, arch)
     recent = df.tail(20).iloc[::-1]
     data = {
         "updated_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
@@ -141,7 +172,7 @@ def main(refetch: bool = True) -> None:
         "next": current, "others": others, "control": CONTROL,
         "control_next": control, "control_prospective": score_archive(df, CTRL),
         "trend_next": trend_next, "trend_prospective": score_archive(df, TREND_DIR),
-        "trend_backtest": trend.trend_backtest(), "trend_series": trend.run(),
+        "trend_backtest": tbt, "trend_series": trend.run(),
         "backtest": results, "audit": aud,
         "prospective": score_archive(df),
         "recent": [{"issue": r["issue"], "date": r["date"],
@@ -150,6 +181,7 @@ def main(refetch: bool = True) -> None:
     }
     DOCS.mkdir(exist_ok=True)
     (DOCS / "data.json").write_text(json.dumps(data, ensure_ascii=False))
+    (DOCS / "history.json").write_text(json.dumps(hist, ensure_ascii=False, separators=(",", ":")))
     print(f"下一期 {pred['issue']} ({pred['draw_date']}) 预测{'已新建存档' if new else '已存在, 未覆盖'}")
     print("正向:", current["picks"]["pos_red"], "+", current["picks"]["pos_blue"])
     print("反向:", current["picks"]["neg_red"], "蓝", current["picks"]["neg_blue"])

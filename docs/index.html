@@ -89,6 +89,7 @@ section{padding:40px 0;border-top:1px solid var(--rule)}
 .chip.nr{border:2px dashed var(--red);color:var(--red)}.chip.nb{border:2px dashed var(--blue);color:var(--blue)}
 .chip.dim{background:transparent;border:1px solid var(--rule);color:var(--muted)}
 .chip.hit{outline:2px solid var(--ink);outline-offset:1px}
+.chip.dim.db{color:var(--blue);border-color:var(--blue-soft)}
 td .chips{flex-wrap:nowrap;gap:4px}
 td .chip{width:28px;height:28px;font-size:15px}
 .proof{margin-top:16px;font-size:13px;color:var(--muted);word-break:break-all}
@@ -120,6 +121,91 @@ summary{cursor:pointer;color:var(--blue);font-size:14px}
 footer{padding:32px 0 56px;color:var(--muted);font-size:14px;border-top:1px solid var(--rule)}
 .empty{padding:20px;color:var(--muted)}
 
+
+/* 导航 */
+.nav{position:sticky;top:0;z-index:5;display:flex;gap:4px 20px;flex-wrap:wrap;margin-top:20px;padding:10px 0;
+  background:var(--bg);border-bottom:1px solid var(--rule);font-size:15px}
+.nav a{color:var(--muted);text-decoration:none}.nav a:hover{color:var(--ink)}
+header{padding:48px 0 0}
+section.first{border-top:0}
+.sec-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin-bottom:16px}
+.sec-head h2{margin:0}
+.sec-head h2 .num{font-size:30px;color:var(--muted);margin-left:6px}
+
+/* 三模型卡片 */
+.models{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.model{background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:18px 18px 14px;display:flex;flex-direction:column}
+.model header{padding:0;display:flex;align-items:center;gap:8px}
+.model h3{margin:0;font-size:20px}
+.tag{font-size:12px;padding:1px 8px;border-radius:8px;background:var(--blue-soft);color:var(--blue)}
+.mdesc{font-size:14px;color:var(--muted);line-height:1.6;margin:6px 0 4px;min-height:4.8em}
+.mnote{font-size:13px;color:var(--muted);margin:10px 0 0}
+.lbl{font-size:13px;color:var(--muted);margin:12px 0 6px}
+.model .chips{gap:5px}.model .chip{width:31px;height:31px;font-size:16px}
+.model .proof{margin-top:auto;padding-top:14px;font-size:12px;color:var(--muted);text-decoration:none;word-break:break-all}
+.model .proof:hover{color:var(--blue)}
+.probs{margin-top:16px;background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:14px 18px}
+.probs[open]{padding-bottom:4px}
+.seg{display:inline-flex;gap:4px;margin-top:14px;padding:3px;border-radius:10px;background:var(--bg)}
+.seg button{border:0;background:transparent;color:var(--muted);font:500 14px "Noto Sans SC",sans-serif;padding:6px 14px;border-radius:8px;cursor:pointer}
+.seg button[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:0 0 0 1px var(--rule)}
+
+/* 总成绩表 */
+#board th.grp{text-align:center;color:var(--ink);border-bottom:1px solid var(--rule)}
+#board td.up{color:var(--good);font-weight:600}#board td.down{color:var(--warn)}
+#board tr.base td{color:var(--muted)}
+.filters{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;margin:24px 0 12px;font-size:14px;color:var(--muted)}
+.filters label{display:flex;align-items:center;gap:8px}
+.filters .grow{flex:1;min-width:220px}
+.filters select,.filters input{font:15px "Noto Sans SC",sans-serif;color:var(--ink);background:var(--surface);
+  border:1px solid var(--rule);border-radius:8px;padding:6px 10px}
+.filters input{flex:1;min-width:0}
+.yr-sum{font-size:14px;margin-bottom:12px}
+.ys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px}
+.ys div{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:8px 12px;display:flex;flex-direction:column}
+.ys .rand{background:transparent;border-style:dashed}
+.ys span{color:var(--muted)}.ys i{font-style:normal;color:var(--ink);font-size:17px;margin-left:4px}
+
+/* 逐期列表 */
+.list{background:var(--surface);border:1px solid var(--rule);border-radius:12px;overflow:hidden}
+.lhead,.drow summary{display:grid;grid-template-columns:150px 270px repeat(3,1fr);gap:8px;align-items:center;padding:10px 16px}
+.lhead{font-size:13px;color:var(--muted);border-bottom:1px solid var(--rule)}
+.drow{margin:0;border-bottom:1px solid var(--rule)}.drow:last-child{border-bottom:0}
+.drow summary{list-style:none;color:var(--ink);font-size:14px}
+.drow summary::-webkit-details-marker{display:none}
+.drow summary:hover{background:var(--bg)}
+.drow[open] summary{background:var(--bg)}
+.dd{display:flex;flex-direction:column;line-height:1.3}
+.iss{font-size:18px;font-weight:600}
+.dd .muted{font-size:13px}
+.draw{flex-wrap:nowrap;gap:4px}.draw .chip{width:30px;height:30px;font-size:16px}
+.mc{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--muted)}
+.mc b{font:700 18px/1 "Barlow Condensed",sans-serif;color:var(--ink);margin-right:2px}
+.mc .warn b{color:var(--warn)}
+.bdot{font-size:11px;width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;border:1px solid var(--rule);color:var(--muted)}
+.bdot.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.bdot.x{border:2px dashed var(--warn);color:var(--warn)}
+.src{font-size:11px;padding:0 6px;border-radius:6px;background:var(--blue-soft);color:var(--blue)}
+.detail{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:6px 16px 18px;background:var(--bg)}
+.dm{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:12px 14px}
+.dm-h{display:flex;justify-content:space-between;align-items:baseline;font-size:15px}
+.dm-h .muted{font-size:12px}
+.dm .lbl{margin:10px 0 4px;font-size:12px}
+.dm .chips{gap:4px}.dm .chip{width:27px;height:27px;font-size:14px}
+.chip.hit{outline:2px solid var(--ink);outline-offset:1px}
+.keyline{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--muted);max-width:none;margin:0 0 10px}
+.keyline span{display:inline-flex;align-items:center;gap:4px}.keyline b{font-size:17px;color:var(--ink)}.keyline i{font-style:normal}
+.more{display:block;margin:12px auto 0;font:500 14px "Noto Sans SC",sans-serif;color:var(--blue);background:var(--surface);
+  border:1px solid var(--rule);border-radius:8px;padding:8px 18px;cursor:pointer}
+@media (max-width:900px){
+  .models{grid-template-columns:1fr}.mdesc{min-height:0}
+  .lhead{display:none}
+  .drow summary{grid-template-columns:1fr auto;row-gap:10px}
+  .drow summary .mc{grid-column:span 2;justify-content:flex-start}
+  .drow summary .mc::before{content:attr(data-m);min-width:56px;color:var(--ink)}
+  .detail{grid-template-columns:1fr}
+  .ys{grid-template-columns:1fr 1fr}
+}
 @media (max-width:720px){
   .balls.red{grid-template-columns:repeat(6,minmax(0,1fr))}
   .balls.blue{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -133,26 +219,49 @@ footer{padding:32px 0 56px;color:var(--muted);font-size:14px;border-top:1px soli
 <div class="wrap">
 <header>
   <h1>双色球可预测性研究</h1>
-  <p class="sub">用 2003 年以来的全部开奖记录检验两件事：号码能不能预测，开奖是否回避热门号码。每期开奖前，预测会公开存档到 GitHub，事后无法修改。</p>
+  <p class="sub">三个模型并行预测、公开存档、开奖后逐期核对，检验号码到底能不能预测。</p>
+  <nav class="nav"><a href="#next">下一期</a><a href="#hist">历史成绩</a><a href="#verdict-sec">结论</a><a href="#bt-sec">回测</a><a href="#audit-sec">公正性</a><a href="#trend-sec">走势</a><a href="#method">方法</a></nav>
 </header>
 
 <main>
-<div class="field" id="field"><div class="empty">正在读取数据…</div></div>
-<div class="field cmp" id="cmp" hidden></div>
+<section id="next" class="first">
+  <div class="sec-head"><h2 id="next-title">下一期预测</h2><span class="muted" id="next-meta"></span></div>
+  <div class="models" id="models"><div class="empty">正在读取数据…</div></div>
+  <details class="probs"><summary>查看每个号码的概率</summary>
+    <div class="seg" id="prob-tabs" role="tablist"></div>
+    <div id="prob-grid"></div>
+  </details>
+</section>
+
+<section id="hist">
+  <div class="sec-head"><h2>历史成绩</h2></div>
+  <p>点开任意一期，可以看到三个模型当期的选号和命中情况。<b>前瞻</b>是开奖前公开存档的预测，可以在 GitHub 查到提交时间；<b>回测</b>是事后用"只看此前数据"的方式模拟出来的选号。</p>
+  <div class="tbl"><table id="board"></table></div>
+  <p class="muted" style="font-size:14px">前瞻记录还很少，单期结果主要取决于运气。三个模型 3000 多期的回测成绩都和随机选号几乎一样。</p>
+  <div class="filters">
+    <label>年份 <select id="yr"></select></label>
+    <label>只看 <select id="srcf"><option value="all">全部</option><option value="p">有前瞻存档的期次</option></select></label>
+    <label class="grow">搜索 <input id="q" type="search" placeholder="期号或日期，如 2026137 或 11-29" inputmode="numeric"></label>
+  </div>
+  <div id="yr-sum" class="yr-sum"></div>
+  <p class="keyline"><span><b class="num">1</b>中：正向 6 个红球命中几个</span><span><b class="num">2</b>误：反向排除的 10 个红球里开出了几个，越少越好</span><span><i class="bdot on">蓝</i>蓝球命中</span><span><i class="bdot x">蓝</i>开出的蓝球被排除了</span></p>
+  <div id="list" class="list"></div>
+  <button id="more" class="more" hidden>显示更多</button>
+</section>
 
 <section id="verdict-sec">
   <h2>目前的结论</h2>
   <div id="verdict"></div>
 </section>
 
-<section>
-  <h2>历史回测</h2>
+<section id="bt-sec">
+  <h2>历史回测（全部模型）</h2>
   <p>每期都只用此前的数据预测，再与"每个号码等概率"的随机基线做配对检验。2003–2018 年用于挑选正式模型，2019 年以后作为留出测试，只看一次。p &lt; 0.05 并且同时跑赢基线，才算有效。</p>
   <div class="tbl"><table id="bt"></table></div>
   <p class="muted" style="font-size:14px">对数损失增益：正值表示比随机猜得更准。正向命中：概率最高的 6 个红球平均命中几个。反向命中：概率最低的 10 个红球平均误开几个，越少越好。蓝球命中：概率最高的 1 个蓝球的命中率。</p>
 </section>
 
-<section>
+<section id="audit-sec">
   <h2>开奖公正性检验</h2>
   <p>如果开奖号码被刻意挑选成"很少有人买"的组合，一等奖中奖注数就应该长期低于按销量推算的期望值。下图是每年实际开出的一等奖注数，与随机开奖时的期望值对比。</p>
   <div class="legend" style="margin-top:8px"><span><i class="sw" style="background:var(--blue);border-radius:3px"></i>实际一等奖注数</span><span><i class="sw" style="background:var(--base);height:3px;border-radius:2px;width:16px"></i>随机开奖的期望值</span></div>
@@ -161,7 +270,7 @@ footer{padding:32px 0 56px;color:var(--muted);font-size:14px;border-top:1px soli
   <div id="audit"></div>
 </section>
 
-<section>
+<section id="trend-sec">
   <h2>走势分析</h2>
   <p>把每期的和值、跨度、奇数个数、大号个数、蓝球号码看作"股价"走势，用均线、动量、MACD、自回归等股票技术分析方法预测下一期，再和"永远猜理论平均值"比较误差。</p>
   <div class="tbl"><table id="trs"></table></div>
@@ -169,20 +278,7 @@ footer{padding:32px 0 56px;color:var(--muted);font-size:14px;border-top:1px soli
   <div id="trn"></div>
 </section>
 
-<section>
-  <h2>前瞻记录</h2>
-  <p>开奖前生成、开奖后核对的预测。每条记录都能在 GitHub 上查到提交时间和 SHA-256 校验值，这一部分是检验可预测性最可靠的证据。</p>
-  <h3>正式模型：逻辑回归（预注册）</h3>
-  <div class="tbl"><table id="pro"></table></div>
-  <h3>对照模型：逻辑回归，不含号码大小</h3>
-  <p class="muted" style="font-size:14px">从 2026136 期开始记录。两个模型的累计结果放在一起比较，可以看出"小号略多"这个规律对预测有没有帮助。</p>
-  <div class="tbl"><table id="pro2"></table></div>
-  <h3>走势模型：10 期均线</h3>
-  <p class="muted" style="font-size:14px">从 2026137 期开始记录。用 10 期均线预测和值、跨度、奇数个数、大号个数，再从全部组合里挑出最符合这些目标的一注。</p>
-  <div class="tbl"><table id="pro3"></table></div>
-</section>
-
-<section>
+<section id="method">
   <h2>方法与局限</h2>
   <p>数据来自 500 彩票网历史开奖表，共 <span id="nd"></span> 期，包括开奖号码、销售额，以及一、二等奖的注数。模型包括热号频率、冷号遗漏、逻辑回归和梯度提升树，特征有多窗口出现频率、遗漏期数、上期是否开出和号码本身。</p>
   <p><b>正式模型实际上只学到了两条简单规则。</b>红球：偏向小号，所以正向选号多是小号，反向排除多是 22 号以后的大号。蓝球：押上期蓝球，回测中有 98.4% 的期次首选蓝球就是上期蓝球。原因是在所有特征里，只有"大号略少"和"蓝球连开"这两个信号比噪声稍强一点。历史上蓝球与上期相同的比例是 6.84%，随机期望是 6.25%，差异不显著（p 约 0.1）。模型找不到真正的规律，就会抓住最微弱的偏差，每期都给出相似的答案。为了保证前瞻记录可信，正式模型预注册后不再修改。它的前瞻记录检验的就是这两条规则在开奖前预测中是否真的有效。</p>
@@ -203,88 +299,147 @@ const pct = (x, d = 1) => (x * 100).toFixed(d) + "%";
 const pv = p => p < 0.001 ? "<0.001" : p.toFixed(3);
 const sig = (p, good) => (p < 0.05 && good) ? "sig" : "ns";
 const fmt = n => n.toLocaleString("zh-CN");
+const wk = d => "（周" + "日一二三四五六"[new Date(d + "T12:00:00").getDay()] + "）";
+const p2 = n => String(n).padStart(2, "0");
+const chip = (n, c, hit = false) => `<span class="chip ${c}${hit ? " hit" : ""}">${p2(n)}</span>`;
+const MODELS = [
+  { key: "official", name: "正式模型", tag: "预注册", dir: "predictions", desc: "逻辑回归，特征含出现频率、遗漏期数、上期号码和号码大小。2019 年前选定，之后不再修改。" },
+  { key: "control", name: "对照模型", tag: "", dir: "predictions/control", desc: "同一个逻辑回归，去掉号码大小特征，用来检验正式模型偏向小号有没有用。" },
+  { key: "trend", name: "走势模型", tag: "", dir: "predictions/trend", desc: "用 10 期均线预测和值、跨度、奇偶和大小，从 110 万种组合中挑出最贴合的一注。" },
+];
+const ballGrid = (probs, base, pos, neg) => probs.map((p, i) => {
+  const n = i + 1, cls = pos.includes(n) ? "pos" : neg.includes(n) ? "neg" : "";
+  const d = (p - base) / base, w = Math.min(Math.abs(d) / 0.08, 1) * 18;
+  const bar = d >= 0 ? `left:18px;width:${w}px` : `left:${18 - w}px;width:${w}px`;
+  return `<div class="ball ${cls}" title="${p2(n)} 号：${pct(p, 2)}（基线 ${pct(base, 2)}，${d >= 0 ? "+" : ""}${(d * 100).toFixed(1)}%）">
+    <div class="orb">${p2(n)}</div><div class="pct">${pct(p)}</div><div class="dev"><i style="${bar}"></i></div></div>`;
+}).join("");
+const EXP = { pos: 36 / 33, neg: 60 / 33, blue: 1 / 16, bneg: 5 / 16 };
+
+function decode(s) {
+  const a = []; for (let i = 0; i < s.length; i += 2) a.push(+s.slice(i, i + 2));
+  return { pos: a.slice(0, 6), pb: a[6], neg: a.slice(7, 17), nb: a.slice(17, 22) };
+}
+
+function history(H, D) {
+  const rows = H.rows.map(r => {
+    const draw = decode(r[2] + "0".repeat(30)), reds = draw.pos, blue = draw.pb;
+    const ms = [3, 4, 5].map((j, k) => {
+      const P = decode(r[j]);
+      return { ...P, src: r[6][k], ph: P.pos.filter(n => reds.includes(n)).length, nh: P.neg.filter(n => reds.includes(n)).length,
+        bh: P.pb === blue, bx: P.nb.includes(blue) };
+    });
+    return { issue: r[0], date: r[1], reds, blue, ms };
+  }).reverse();
+
+  // 总成绩表
+  const agg = (list, k, src) => {
+    const xs = list.map(r => r.ms[k]).filter(m => !src || m.src === src);
+    if (!xs.length) return null;
+    const n = xs.length, s = f => xs.reduce((a, m) => a + f(m), 0) / n;
+    return { n, ph: s(m => m.ph), nh: s(m => m.nh), bh: s(m => +m.bh), bx: s(m => +m.bx) };
+  };
+  const cls = () => "";
+  const cells = a => a ? `<td class="num">${fmt(a.n)}</td><td class="num ${cls(a.ph, EXP.pos, true)}">${a.ph.toFixed(2)}</td><td class="num ${cls(a.nh, EXP.neg, false)}">${a.nh.toFixed(2)}</td><td class="num ${cls(a.bh, EXP.blue, true)}">${pct(a.bh)}</td>`
+    : `<td class="num muted">0</td><td></td><td></td><td></td>`;
+  $("#board").innerHTML = `<thead>
+      <tr><th rowspan="2">模型</th><th colspan="4" class="grp">前瞻（开奖前存档）</th><th colspan="4" class="grp">回测（事后模拟）</th></tr>
+      <tr><th>期数</th><th>正向红球命中</th><th>反向误杀</th><th>蓝球命中</th><th>期数</th><th>正向红球命中</th><th>反向误杀</th><th>蓝球命中</th></tr></thead><tbody>
+    ${MODELS.map((m, k) => `<tr><td>${m.name}</td>${cells(agg(rows, k, "p"))}${cells(agg(rows, k, "b"))}</tr>`).join("")}
+    <tr class="base"><td>随机选号</td><td></td><td class="num">${EXP.pos.toFixed(2)}</td><td class="num">${EXP.neg.toFixed(2)}</td><td class="num">${pct(EXP.blue)}</td><td></td><td class="num">${EXP.pos.toFixed(2)}</td><td class="num">${EXP.neg.toFixed(2)}</td><td class="num">${pct(EXP.blue)}</td></tr>
+    </tbody>`;
+
+  // 筛选
+  const years = [...new Set(rows.map(r => r.date.slice(0, 4)))];
+  $("#yr").innerHTML = years.map(y => `<option>${y}</option>`).join("");
+  let shown = 0, cur = [];
+  const rowHtml = (r, open) => {
+    const mcell = (m, k) => `<div class="mc" data-m="${MODELS[k].name}"><span><b>${m.ph}</b>中</span><span class="${m.nh ? "warn" : ""}"><b>${m.nh}</b>误</span><span class="bdot ${m.bh ? "on" : ""} ${m.bx ? "x" : ""}" title="${m.bh ? "蓝球命中" : m.bx ? "开出的蓝球被排除" : "蓝球未中"}">蓝</span>${m.src === "p" ? '<span class="src">前瞻</span>' : ""}</div>`;
+    const detail = r.ms.map((m, k) => `<div class="dm">
+        <div class="dm-h"><b>${MODELS[k].name}</b><span class="muted">${m.src === "p" ? `<a href="${REPO}/commits/main/${MODELS[k].dir}/${r.issue}.json">前瞻存档</a>` : "回测模拟"}</span></div>
+        <div class="lbl">正向，命中 ${m.ph} 个${m.bh ? "，蓝球命中" : ""}</div>
+        <div class="chips">${m.pos.map(n => chip(n, r.reds.includes(n) ? "r hit" : "dim")).join("")}${chip(m.pb, m.bh ? "b hit" : "dim db")}</div>
+        <div class="lbl">反向排除，误杀 ${m.nh} 个${m.bx ? "，蓝球被误杀" : ""}</div>
+        <div class="chips">${m.neg.map(n => chip(n, r.reds.includes(n) ? "nr hit" : "dim")).join("")}</div>
+        <div class="chips" style="margin-top:4px">${m.nb.map(n => chip(n, n === r.blue ? "nb hit" : "dim db")).join("")}</div>
+      </div>`).join("");
+    return `<details class="drow"${open ? " open" : ""}><summary>
+        <div class="dd"><span class="num iss">${r.issue}</span><span class="muted">${r.date.slice(5).replace("-", "月")}日${wk(r.date)}</span></div>
+        <div class="chips draw">${r.reds.map(n => chip(n, "r")).join("")}${chip(r.blue, "b")}</div>
+        ${r.ms.map(mcell).join("")}
+      </summary><div class="detail">${detail}</div></details>`;
+  };
+  const head = `<div class="lhead"><span>期号</span><span>开奖号码</span>${MODELS.map(m => `<span>${m.name}</span>`).join("")}</div>`;
+  const paint = (reset) => {
+    if (reset) { shown = 0; $("#list").innerHTML = head; }
+    const chunk = cur.slice(shown, shown + 60);
+    $("#list").insertAdjacentHTML("beforeend", chunk.map((r, i) => rowHtml(r, shown === 0 && i === 0 && r === rows[0])).join(""));
+    shown += chunk.length;
+    $("#more").hidden = shown >= cur.length;
+    $("#more").textContent = `显示更多（还有 ${cur.length - shown} 期）`;
+  };
+  const apply = () => {
+    const q = $("#q").value.trim(), y = $("#yr").value, sf = $("#srcf").value;
+    cur = rows.filter(r => (q ? (r.issue.includes(q) || r.date.includes(q)) : r.date.startsWith(y)) && (sf === "all" || r.ms.some(m => m.src === "p")));
+    $("#yr").disabled = !!q;
+    const label = q ? `搜索“${q}”` : `${y} 年`;
+    $("#yr-sum").innerHTML = cur.length ? `<div class="muted">${label}，共 ${cur.length} 期，三个模型的平均成绩：</div><div class="ys">${MODELS.map((m, k) => {
+      const a = agg(cur, k); return `<div><b>${m.name}</b><span>正向 <i class="num">${a.ph.toFixed(2)}</i></span><span>误杀 <i class="num">${a.nh.toFixed(2)}</i></span><span>蓝球 <i class="num">${pct(a.bh)}</i></span></div>`;
+    }).join("")}<div class="rand"><b>随机</b><span>正向 <i class="num">1.09</i></span><span>误杀 <i class="num">1.82</i></span><span>蓝球 <i class="num">6.3%</i></span></div></div>` : `<div class="empty">没有找到匹配的期次。</div>`;
+    paint(true);
+  };
+  $("#yr").onchange = $("#srcf").onchange = apply;
+  $("#q").oninput = apply;
+  $("#more").onclick = () => paint(false);
+  apply();
+}
+
 const zh = d => { const [y, m, dd] = d.split("-"); return `${+m}月${+dd}日`; };
 
 fetch("data.json").then(r => r.json()).then(render).catch(() => {
-  $("#field").innerHTML = '<div class="empty">无法读取 data.json。请在项目根目录运行 <code>python -m ssq.publish</code> 生成数据后刷新。</div>';
+  $("#models").innerHTML = '<div class="empty">无法读取 data.json。请在项目根目录运行 <code>python -m ssq.publish</code> 生成数据后刷新。</div>';
 });
 
 function render(D) {
-  const N = D.next, P = N.picks;
   $("#upd").textContent = new Date(D.updated_at).toLocaleString("zh-CN");
   $("#nd").textContent = fmt(D.audit.n);
-
-  const ballGrid = (probs, kind, base, pos, neg, drawn = null) => probs.map((p, i) => {
-    const n = i + 1, cls = (pos.includes(n) ? "pos" : neg.includes(n) ? "neg" : "") + (drawn && drawn.includes(n) ? " drawn" : "");
-    const d = (p - base) / base;                 // 相对偏离
-    const w = Math.min(Math.abs(d) / 0.08, 1) * 18;
-    const bar = d >= 0 ? `left:18px;width:${w}px` : `left:${18 - w}px;width:${w}px`;
-    const tag = cls.includes("pos") ? "正向选中" : cls.includes("neg") ? "反向排除" : "";
-    const isDrawn = drawn && drawn.includes(n);
-    return `<div class="ball ${cls}" title="${String(n).padStart(2, "0")} 号：${pct(p, 2)}（基线 ${pct(base, 2)}，${d >= 0 ? "+" : ""}${(d * 100).toFixed(1)}%）${tag ? "，" + tag : ""}${isDrawn ? "，已开出" : ""}">
-      <div class="orb">${String(n).padStart(2, "0")}</div><div class="pct">${pct(p)}</div><div class="dev"><i style="${bar}"></i></div>${drawn ? `<div class="flag">${isDrawn ? "开出" : ""}</div>` : ""}</div>`;
+  const nexts = { official: D.next, control: D.control_next, trend: D.trend_next };
+  const N = D.next;
+  $("#next-title").innerHTML = `下一期预测 <span class="num">第 ${N.issue} 期</span>`;
+  $("#next-meta").textContent = `${zh(N.draw_date)}${wk(N.draw_date)}开奖，使用截至第 ${N.data_through} 期的数据`;
+  $("#models").innerHTML = MODELS.map(m => {
+    const X = nexts[m.key]; if (!X) return "";
+    const P = X.picks;
+    const extra = m.key === "trend" && X.targets ? `<p class="mnote">本期目标：和值 ${X.targets["和值"].toFixed(0)}，跨度 ${X.targets["跨度"].toFixed(0)}，奇数 ${X.targets["奇数个数"].toFixed(1)} 个，大号 ${X.targets["大号个数"].toFixed(1)} 个</p>` : "";
+    return `<article class="model">
+      <header><h3>${m.name}</h3>${m.tag ? `<span class="tag">${m.tag}</span>` : ""}</header>
+      <p class="mdesc">${m.desc}</p>
+      <div class="lbl">正向选号</div>
+      <div class="chips">${P.pos_red.map(n => chip(n, "r")).join("")}${chip(P.pos_blue, "b")}</div>
+      <div class="lbl">反向排除</div>
+      <div class="chips">${P.neg_red.map(n => chip(n, "nr")).join("")}</div>
+      <div class="chips" style="margin-top:6px">${P.neg_blue.map(n => chip(n, "nb")).join("")}</div>
+      ${extra}
+      <a class="proof" href="${REPO}/commits/main/${m.dir}/${X.issue}.json">存档于 ${new Date(X.generated_at).toLocaleString("zh-CN")}，SHA-256 ${X.sha256.slice(0, 12)}…</a>
+    </article>`;
   }).join("");
 
-  $("#field").innerHTML = `
-    <div class="field-head">
-      <div><div class="muted" style="font-size:14px">下一期预测</div><div class="issue num">第 ${N.issue} 期</div></div>
-      <div class="muted">${zh(N.draw_date)}开奖，使用截至第 ${N.data_through} 期的数据</div>
-    </div>
-    <div class="legend" style="margin-bottom:8px">
-      <span><i class="sw" style="background:var(--red)"></i>正向选号</span>
-      <span><i class="sw" style="border:2px dashed var(--base)"></i>反向排除</span>
-      <span>球下的短条：相对随机基线的偏离，中线为基线</span>
-    </div>
-    <h3 style="margin-top:12px">红球，基线 ${pct(6 / 33)}</h3>
-    <div class="balls red">${ballGrid(N.red, "red", 6 / 33, P.pos_red, P.neg_red)}</div>
-    <h3>蓝球，基线 ${pct(1 / 16, 2)}</h3>
-    <div class="balls blue">${ballGrid(N.blue, "blue", 1 / 16, [P.pos_blue], P.neg_blue)}</div>
-    <div class="picks">
-      <div class="pick"><h3>正向：最可能开出</h3>
-        <div class="chips">${P.pos_red.map(n => `<span class="chip r">${n}</span>`).join("")}<span class="chip b">${P.pos_blue}</span></div>
-        <p class="muted" style="font-size:14px;margin:8px 0 0">蓝球前三：${P.pos_blue3.join("、")}</p></div>
-      <div class="pick"><h3>反向：最不可能开出</h3>
-        <div class="chips">${P.neg_red.map(n => `<span class="chip nr">${n}</span>`).join("")}</div>
-        <div class="chips" style="margin-top:6px">${P.neg_blue.map(n => `<span class="chip nb">${n}</span>`).join("")}</div></div>
-    </div>
-    ${D.control_next ? `<p class="muted" style="font-size:14px;margin:16px 0 0">对照模型（不含号码大小）：正向 ${D.control_next.picks.pos_red.map(n => String(n).padStart(2, "0")).join(" ")} + ${String(D.control_next.picks.pos_blue).padStart(2, "0")}，反向排除 ${D.control_next.picks.neg_red.map(n => String(n).padStart(2, "0")).join(" ")}。正式模型偏向小号的原因见"方法与局限"。</p>` : ""}
-    ${D.trend_next ? `<p class="muted" style="font-size:14px;margin:8px 0 0">走势模型（10 期均线：和值 ${D.trend_next.targets["和值"].toFixed(0)}，跨度 ${D.trend_next.targets["跨度"].toFixed(0)}，奇数 ${D.trend_next.targets["奇数个数"].toFixed(1)} 个，大号 ${D.trend_next.targets["大号个数"].toFixed(1)} 个）：正向 ${D.trend_next.picks.pos_red.map(n => String(n).padStart(2, "0")).join(" ")} + ${String(D.trend_next.picks.pos_blue).padStart(2, "0")}，反向排除 ${D.trend_next.picks.neg_red.map(n => String(n).padStart(2, "0")).join(" ")}。</p>` : ""}
-    <div class="proof">生成时间 ${new Date(N.generated_at).toLocaleString("zh-CN")}，模型为逻辑回归（预注册），SHA-256 ${N.sha256}。
-      <a href="${REPO}/commits/main/predictions/${N.issue}.json">在 GitHub 查看存档的提交时间</a></div>`;
+  // 概率详情 (三模型切换)
+  const showProb = key => {
+    const X = nexts[key], P = X.picks;
+    $("#prob-tabs").querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", b.dataset.k === key));
+    $("#prob-grid").innerHTML = `
+      <div class="legend" style="margin:12px 0 4px"><span><i class="sw" style="background:var(--red)"></i>正向选号</span><span><i class="sw" style="border:2px dashed var(--base)"></i>反向排除</span><span>球下短条：相对随机基线的偏离</span></div>
+      <h3>红球，基线 ${pct(6 / 33)}</h3><div class="balls red">${ballGrid(X.red, 6 / 33, P.pos_red, P.neg_red)}</div>
+      <h3>蓝球，基线 ${pct(1 / 16, 2)}</h3><div class="balls blue">${ballGrid(X.blue, 1 / 16, [P.pos_blue], P.neg_blue)}</div>`;
+  };
+  $("#prob-tabs").innerHTML = MODELS.filter(m => nexts[m.key]).map(m => `<button role="tab" data-k="${m.key}">${m.name}</button>`).join("");
+  $("#prob-tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) showProb(b.dataset.k); });
+  showProb("official");
 
-  // 上期预测与开奖对比
-  const last = D.prospective.filter(r => r.drawn && r.red).slice(-1)[0];
-  if (last) {
-    const LP = last.picks;
-    const rank = (probs, n) => 1 + probs.filter(q => q > probs[n - 1]).length;
-    const cmpCls = (v, e, higher) => v === e ? "" : ((v > e) === higher ? "better" : "worse");
-    $("#cmp").hidden = false;
-    $("#cmp").innerHTML = `
-      <div class="field-head">
-        <div><div class="muted" style="font-size:14px">上期预测与开奖对比</div><div class="issue num">第 ${last.issue} 期</div></div>
-        <div class="muted">${zh(last.draw_date)}开奖，开奖号码
-          <span class="chips" style="display:inline-flex;vertical-align:middle;margin-left:6px">${last.reds.map(n => `<span class="chip r">${n}</span>`).join("")}<span class="chip b">${last.blue}</span></span></div>
-      </div>
-      <div class="score">
-        <div class="${cmpCls(last.pos_hits, 1.09, true)}"><b>${last.pos_hits} / 6</b><span>正向红球命中，随机期望 1.09</span></div>
-        <div class="${last.pos_blue_hit ? "better" : ""}"><b>${last.pos_blue_hit ? "命中" : "未中"}</b><span>正向蓝球 ${LP.pos_blue}，随机命中率 6.25%</span></div>
-        <div class="${cmpCls(last.neg_hits, 1.82, false)}"><b>${last.neg_hits} / 10</b><span>反向红球误杀，随机期望 1.82，越少越好</span></div>
-        <div class="${last.neg_blue_hit ? "worse" : "better"}"><b>${last.neg_blue_hit ? "误杀" : "未误杀"}</b><span>反向蓝球 ${LP.neg_blue.join("、")}</span></div>
-      </div>
-      <p class="muted" style="font-size:14px">开出号码在模型概率中的排名（红球共 33 名，蓝球共 16 名）：${last.reds.map(n => `${String(n).padStart(2, "0")} 排第 ${rank(last.red, n)}`).join("，")}；蓝球 ${String(last.blue).padStart(2, "0")} 排第 ${rank(last.blue_p, last.blue)}。如果模型有效，开出号码的排名应该系统性靠前。</p>
-      <div class="legend" style="margin-bottom:8px">
-        <span><i class="sw" style="background:var(--red)"></i>正向选号</span>
-        <span><i class="sw" style="border:2px dashed var(--base)"></i>反向排除</span>
-        <span><i class="sw" style="box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--ink)"></i>实际开出</span>
-      </div>
-      <h3 style="margin-top:12px">红球</h3>
-      <div class="balls red">${ballGrid(last.red, "red", 6 / 33, LP.pos_red, LP.neg_red, last.reds)}</div>
-      <h3>蓝球</h3>
-      <div class="balls blue">${ballGrid(last.blue_p, "blue", 1 / 16, [LP.pos_blue], LP.neg_blue, [last.blue])}</div>
-      ${(() => { const c = (D.control_prospective || []).find(r => r.issue === last.issue && r.drawn); return c ? `<p class="muted" style="font-size:14px">对照模型这一期：正向红球命中 ${c.pos_hits} 个，蓝球${c.pos_blue_hit ? "命中" : "未中"}，反向误杀 ${c.neg_hits} 个。</p>` : ""; })()}
-      ${(() => { const c = (D.trend_prospective || []).find(r => r.issue === last.issue && r.drawn); return c ? `<p class="muted" style="font-size:14px">走势模型这一期：正向红球命中 ${c.pos_hits} 个，蓝球${c.pos_blue_hit ? "命中" : "未中"}，反向误杀 ${c.neg_hits} 个。</p>` : ""; })()}
-      <p class="muted" style="font-size:13px;margin:0">单期结果主要取决于运气，判断模型是否有效要看下方前瞻记录的累计统计。</p>`;
-  }
+  fetch("history.json").then(r => r.json()).then(H => history(H, D)).catch(() => {
+    $("#list").innerHTML = '<div class="empty">无法读取 history.json。</div>';
+  });
 
   // 结论
   const off =D.backtest.find(r => r.name === D.official), T = off.test;
@@ -330,28 +485,7 @@ function render(D) {
     </tbody></table></div>
     <p class="muted" style="font-size:14px">一等奖注数的方差是均值的 ${A.first_dispersion.toFixed(1)} 倍，中位数只有期望值的 ${(A.first_median_ratio * 100).toFixed(0)}%，但总量与期望值吻合。这说明大部分期次中奖的人偏少，少数期次开出热门号后中奖注数暴涨，比如 2019052 期一期开出 153 注。这是彩民扎堆投注的特征。如果是刻意挑选冷门组合，总量会明显偏低。</p>`;
 
-  // 前瞻记录
-  record(D.prospective, "#pro", "predictions");
-  record(D.control_prospective || [], "#pro2", "predictions/control");
-  record(D.trend_prospective || [], "#pro3", "predictions/trend");
   if (D.trend_series) trendSection(D.trend_series, D.trend_backtest);
-}
-
-function record(list, sel, dir) {
-  const rows = list.slice().reverse();
-  const drawn = rows.filter(r => r.drawn);
-  const head = `<thead><tr><th>期号</th><th>生成时间</th><th>正向选号</th><th>反向排除</th><th>开奖号码</th><th>正向命中</th><th>反向误杀</th><th>正向蓝球</th></tr></thead>`;
-  const summary = drawn.length ? `<tr><td>累计 ${drawn.length} 期</td><td></td><td></td><td></td><td></td>
-      <td class="num">${(drawn.reduce((a, r) => a + r.pos_hits, 0) / drawn.length).toFixed(2)} / 1.09</td>
-      <td class="num">${(drawn.reduce((a, r) => a + r.neg_hits, 0) / drawn.length).toFixed(2)} / 1.82</td>
-      <td class="num">${pct(drawn.filter(r => r.pos_blue_hit).length / drawn.length)} / 6.3%</td></tr>` : "";
-  $(sel).innerHTML = head + "<tbody>" + rows.map(r => `<tr>
-      <td><a href="${REPO}/commits/main/${dir}/${r.issue}.json">${r.issue}</a></td>
-      <td class="num">${new Date(r.generated_at).toLocaleString("zh-CN")}</td>
-      <td><div class="chips">${r.picks.pos_red.map(n => `<span class="chip ${r.drawn && r.reds.includes(n) ? "r hit" : "dim"}">${n}</span>`).join("")}<span class="chip ${r.drawn && r.pos_blue_hit ? "b hit" : "dim"}">${r.picks.pos_blue}</span></div></td>
-      <td><div class="chips">${r.picks.neg_red.map(n => `<span class="chip ${r.drawn && r.reds.includes(n) ? "nr hit" : "dim"}">${n}</span>`).join("")}</div></td>
-      <td>${r.drawn ? r.reds.join(" ") + " + " + r.blue : `<span class="muted">${zh(r.draw_date)}开奖</span>`}</td>
-      <td class="num">${r.drawn ? r.pos_hits : ""}</td><td class="num">${r.drawn ? r.neg_hits : ""}</td><td>${r.drawn ? (r.pos_blue_hit ? "命中" : "未中") : ""}</td></tr>`).join("") + summary + "</tbody>";
 }
 
 function trendSection(T, bt) {

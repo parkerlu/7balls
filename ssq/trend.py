@@ -147,13 +147,16 @@ def trend_predict(reds: np.ndarray, blues: np.ndarray, window: int = 10):
     return p_red, p_blue, {k: float(v) for k, v in tgt.items()}
 
 
-def trend_backtest(start: int = START):
+def trend_backtest(start: int = START, keep_picks: bool = False):
+    """keep_picks=True 时额外返回 "_picks": 每期 (t, p_red, p_blue), 供逐期历史成绩使用。"""
     df = load()
     R = df[[f"r{i}" for i in range(1, 7)]].to_numpy()
     Bl = df["blue"].to_numpy()
-    pos, neg, bh, bn = [], [], [], []
+    pos, neg, bh, bn, kept = [], [], [], [], []
     for t in range(start, len(df)):
         pr, pb, _ = trend_predict(R[:t], Bl[:t])
+        if keep_picks:
+            kept.append((t, pr, pb))
         o = np.argsort(-pr)
         y = set(R[t])
         pos.append(len(y & set(o[:6] + 1)))
@@ -162,8 +165,11 @@ def trend_backtest(start: int = START):
         bh.append(int(ob[0] + 1 == Bl[t]))
         bn.append(int(Bl[t] in set(ob[-5:] + 1)))
     pos, neg, bh, bn = map(np.array, (pos, neg, bh, bn))
-    return {"n": len(pos),
+    out = {"n": len(pos),
             "pos": float(pos.mean()), "pos_p": float(stats.ttest_1samp(pos, 36 / 33, alternative="greater").pvalue),
             "neg": float(neg.mean()), "neg_p": float(stats.ttest_1samp(neg, 60 / 33, alternative="less").pvalue),
             "blue": float(bh.mean()), "blue_p": float(stats.binomtest(int(bh.sum()), len(bh), 1 / 16, alternative="greater").pvalue),
             "blue_neg": float(bn.mean())}
+    if keep_picks:
+        out["_picks"] = kept
+    return out
