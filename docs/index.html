@@ -139,6 +139,7 @@ section.first{border-top:0}
 .model h3{margin:0;font-size:20px}
 .tag{font-size:12px;padding:1px 8px;border-radius:8px;background:var(--blue-soft);color:var(--blue)}
 .mdesc{font-size:14px;color:var(--muted);line-height:1.6;margin:6px 0 4px;min-height:4.8em}
+.copy{font-size:13px;line-height:1.6;color:var(--ink);background:var(--blue-soft);border-radius:8px;padding:8px 10px;margin:10px 0 0}
 .mnote{font-size:13px;color:var(--muted);margin:10px 0 0}
 .lbl{font-size:13px;color:var(--muted);margin:12px 0 6px}
 .model .chips{gap:5px}.model .chip{width:31px;height:31px;font-size:16px}
@@ -404,7 +405,7 @@ function render(D) {
   $("#upd").textContent = new Date(D.updated_at).toLocaleString("zh-CN");
   $("#nd").textContent = fmt(D.audit.n);
   const nexts = { official: D.next, control: D.control_next, trend: D.trend_next };
-  const N = D.next;
+  const N = D.next, lastBlue = D.recent[0].blue;
   $("#next-title").innerHTML = `下一期预测 <span class="num">第 ${N.issue} 期</span>`;
   $("#next-meta").textContent = `${zh(N.draw_date)}${wk(N.draw_date)}开奖，使用截至第 ${N.data_through} 期的数据`;
   $("#models").innerHTML = MODELS.map(m => {
@@ -416,6 +417,7 @@ function render(D) {
       <p class="mdesc">${m.desc}</p>
       <div class="lbl">正向选号</div>
       <div class="chips">${P.pos_red.map(n => chip(n, "r")).join("")}${chip(P.pos_blue, "b")}</div>
+      ${m.key !== "trend" && P.pos_blue === lastBlue ? `<p class="copy">蓝球 ${p2(P.pos_blue)} 就是照抄上期蓝球，回测中 98% 的期次都这样选。蓝球没有规律，照抄、固定押一个号或随便选，命中率都在 6.25% 左右。</p>` : ""}
       <div class="lbl">反向排除</div>
       <div class="chips">${P.neg_red.map(n => chip(n, "nr")).join("")}</div>
       <div class="chips" style="margin-top:6px">${P.neg_blue.map(n => chip(n, "nb")).join("")}</div>
