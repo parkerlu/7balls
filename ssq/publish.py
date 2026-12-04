@@ -11,7 +11,7 @@ from pathlib import Path
 
 import numpy as np
 
-from . import audit, backtest, fetch, trend
+from . import audit, backtest, fetch, qimen, qimen_test, trend
 from .models import ML, NB, NR, Frequency, Uniform, load, matrices
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -19,6 +19,7 @@ PRED = ROOT / "predictions"
 CTRL = PRED / "control"   # 对照模型 (不含号码大小特征), 同样只存不改
 CONTROL = "ml_logreg_nonum"
 TREND_DIR = PRED / "trend"   # 走势模型 (均线目标), 同样只存不改
+QIMEN_DIR = PRED / "qimen"  # 奇门模型 (按开奖时刻起局), 同样只存不改
 DOCS = ROOT / "docs"
 OFFICIAL = "ml_logreg"   # 2003-2018 验证段选出的正式模型, 预注册后不再更改
 DRAW_WEEKDAYS = {1, 3, 6}  # 周二 周四 周日
@@ -79,6 +80,20 @@ def make_trend(df) -> dict:
     return body
 
 
+def make_qimen(df) -> dict:
+    issue, date = next_draw(df["issue"].iloc[-1], df["date"].iloc[-1])
+    pr, pb, c = qimen.predict(date)
+    body = {"issue": issue, "draw_date": date,
+            "generated_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+            "data_through": df["issue"].iloc[-1], "model": "qimen",
+            "chart": {"key": c["key"], "term": c["term"], "yuan": c["yuan"], "yang": c["yang"], "ju": c["ju"],
+                      "day": c["day"], "hour": c["hour"], "zhifu": c["zhifu"], "zhishi": c["zhishi"],
+                      "cells": qimen.describe(c)},
+            "red": pr.round(5).tolist(), "blue": pb.round(5).tolist(), "picks": picks(pr, pb)}
+    body["sha256"] = hashlib.sha256(json.dumps(body, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+    return body
+
+
 def archive(pred: dict, folder: Path = PRED) -> bool:
     folder.mkdir(parents=True, exist_ok=True)
     f = folder / f"{pred['issue']}.json"
@@ -134,14 +149,15 @@ def build_history(df, models, trend_picks, archives) -> dict:
         r = df.iloc[t]
         draw = "".join(f"{int(r[f'r{i}']):02d}" for i in range(1, 7)) + f"{int(r['blue']):02d}"
         enc, src = [], ""
-        for key, fn in (("o", lambda: off.predict(t)), ("c", lambda: ctl.predict(t)), ("t", lambda: tp[t])):
+        for key, fn in (("o", lambda: off.predict(t)), ("c", lambda: ctl.predict(t)), ("t", lambda: tp[t]),
+                        ("q", lambda: qimen.predict(r["date"])[:2])):
             a = archives[key].get(r["issue"])
             if a:
                 enc.append(_enc(a["picks"])); src += "p"
             else:
                 enc.append(_enc(picks(*fn()))); src += "b"
         rows.append([r["issue"], r["date"], draw, *enc, src])
-    return {"fields": ["issue", "date", "draw", "official", "control", "trend", "src"], "rows": rows}
+    return {"fields": ["issue", "date", "draw", "official", "control", "trend", "qimen", "src"], "rows": rows}
 
 
 def main(refetch: bool = True) -> None:
@@ -160,10 +176,13 @@ def main(refetch: bool = True) -> None:
     tpred = make_trend(df)
     archive(tpred, TREND_DIR)
     trend_next = json.loads((TREND_DIR / f"{tpred['issue']}.json").read_text())
+    qpred = make_qimen(df)
+    archive(qpred, QIMEN_DIR)
+    qimen_next = json.loads((QIMEN_DIR / f"{qpred['issue']}.json").read_text())
     tbt = trend.trend_backtest(keep_picks=True)
     tpicks = tbt.pop("_picks")
     arch = {k: {p.stem: json.loads(p.read_text()) for p in d.glob("*.json")}
-            for k, d in (("o", PRED), ("c", CTRL), ("t", TREND_DIR))}
+            for k, d in (("o", PRED), ("c", CTRL), ("t", TREND_DIR), ("q", QIMEN_DIR))}
     hist = build_history(df, bt_models, tpicks, arch)
     recent = df.tail(20).iloc[::-1]
     data = {
@@ -172,7 +191,8 @@ def main(refetch: bool = True) -> None:
         "next": current, "others": others, "control": CONTROL,
         "control_next": control, "control_prospective": score_archive(df, CTRL),
         "trend_next": trend_next, "trend_prospective": score_archive(df, TREND_DIR),
-        "trend_backtest": tbt, "trend_series": trend.run(),
+        "trend_backtest": tbt,
+        "qimen_next": qimen_next, "qimen_prospective": score_archive(df, QIMEN_DIR), "qimen_test": qimen_test.run(), "trend_series": trend.run(),
         "backtest": results, "audit": aud,
         "prospective": score_archive(df),
         "recent": [{"issue": r["issue"], "date": r["date"],

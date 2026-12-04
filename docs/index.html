@@ -30,7 +30,7 @@
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);
   font:16px/1.75 "Noto Sans SC",system-ui,sans-serif}
-.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
 h1,h2,h3{font-family:"Noto Serif SC",serif;line-height:1.3;margin:0}
 h1{font-size:clamp(30px,5vw,46px);font-weight:900;letter-spacing:.01em}
 h2{font-size:26px;font-weight:600;margin-bottom:12px}
@@ -133,12 +133,16 @@ section.first{border-top:0}
 .sec-head h2 .num{font-size:30px;color:var(--muted);margin-left:6px}
 
 /* 三模型卡片 */
-.models{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.models{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
 .model{background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:18px 18px 14px;display:flex;flex-direction:column}
 .model header{padding:0;display:flex;align-items:center;gap:8px}
 .model h3{margin:0;font-size:20px}
 .tag{font-size:12px;padding:1px 8px;border-radius:8px;background:var(--blue-soft);color:var(--blue)}
 .mdesc{font-size:14px;color:var(--muted);line-height:1.6;margin:6px 0 4px;min-height:4.8em}
+.qg{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:10px;font-size:12px;line-height:1.45}
+.qg div{background:var(--bg);border-radius:6px;padding:5px 7px}
+.qg b{font-weight:600}.qg .s{float:right;font:600 14px/1.2 "Barlow Condensed",sans-serif}
+.qg .good .s{color:var(--good)}.qg .bad .s{color:var(--warn)}
 .copy{font-size:13px;line-height:1.6;color:var(--ink);background:var(--blue-soft);border-radius:8px;padding:8px 10px;margin:10px 0 0}
 .mnote{font-size:13px;color:var(--muted);margin:10px 0 0}
 .lbl{font-size:13px;color:var(--muted);margin:12px 0 6px}
@@ -162,14 +166,14 @@ section.first{border-top:0}
   border:1px solid var(--rule);border-radius:8px;padding:6px 10px}
 .filters input{flex:1;min-width:0}
 .yr-sum{font-size:14px;margin-bottom:12px}
-.ys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px}
+.ys{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:6px}
 .ys div{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:8px 12px;display:flex;flex-direction:column}
 .ys .rand{background:transparent;border-style:dashed}
 .ys span{color:var(--muted)}.ys i{font-style:normal;color:var(--ink);font-size:17px;margin-left:4px}
 
 /* 逐期列表 */
 .list{background:var(--surface);border:1px solid var(--rule);border-radius:12px;overflow:hidden}
-.lhead,.drow summary{display:grid;grid-template-columns:150px 270px repeat(3,1fr);gap:8px;align-items:center;padding:10px 16px}
+.lhead,.drow summary{display:grid;grid-template-columns:120px 262px repeat(4,1fr);gap:8px;align-items:center;padding:10px 16px}
 .lhead{font-size:13px;color:var(--muted);border-bottom:1px solid var(--rule)}
 .drow{margin:0;border-bottom:1px solid var(--rule)}.drow:last-child{border-bottom:0}
 .drow summary{list-style:none;color:var(--ink);font-size:14px}
@@ -187,7 +191,7 @@ section.first{border-top:0}
 .bdot.on{background:var(--blue);border-color:var(--blue);color:#fff}
 .bdot.x{border:2px dashed var(--warn);color:var(--warn)}
 .src{font-size:11px;padding:0 6px;border-radius:6px;background:var(--blue-soft);color:var(--blue)}
-.detail{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:6px 16px 18px;background:var(--bg)}
+.detail{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;padding:6px 16px 18px;background:var(--bg)}
 .dm{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:12px 14px}
 .dm-h{display:flex;justify-content:space-between;align-items:baseline;font-size:15px}
 .dm-h .muted{font-size:12px}
@@ -220,8 +224,8 @@ section.first{border-top:0}
 <div class="wrap">
 <header>
   <h1>双色球可预测性研究</h1>
-  <p class="sub">三个模型并行预测、公开存档、开奖后逐期核对，检验号码到底能不能预测。</p>
-  <nav class="nav"><a href="#next">下一期</a><a href="#hist">历史成绩</a><a href="#verdict-sec">结论</a><a href="#bt-sec">回测</a><a href="#audit-sec">公正性</a><a href="#trend-sec">走势</a><a href="#method">方法</a></nav>
+  <p class="sub">四个模型并行预测、公开存档、开奖后逐期核对，检验号码到底能不能预测。</p>
+  <nav class="nav"><a href="#next">下一期</a><a href="#hist">历史成绩</a><a href="#verdict-sec">结论</a><a href="#bt-sec">回测</a><a href="#audit-sec">公正性</a><a href="#trend-sec">走势</a><a href="#qimen-sec">奇门</a><a href="#method">方法</a></nav>
 </header>
 
 <main>
@@ -236,9 +240,9 @@ section.first{border-top:0}
 
 <section id="hist">
   <div class="sec-head"><h2>历史成绩</h2></div>
-  <p>点开任意一期，可以看到三个模型当期的选号和命中情况。<b>前瞻</b>是开奖前公开存档的预测，可以在 GitHub 查到提交时间；<b>回测</b>是事后用"只看此前数据"的方式模拟出来的选号。</p>
+  <p>点开任意一期，可以看到各模型当期的选号和命中情况。<b>前瞻</b>是开奖前公开存档的预测，可以在 GitHub 查到提交时间；<b>回测</b>是事后用"只看此前数据"的方式模拟出来的选号。</p>
   <div class="tbl"><table id="board"></table></div>
-  <p class="muted" style="font-size:14px">前瞻记录还很少，单期结果主要取决于运气。三个模型 3000 多期的回测成绩都和随机选号几乎一样。</p>
+  <p class="muted" style="font-size:14px">前瞻记录还很少，单期结果主要取决于运气。四个模型 3000 多期的回测成绩都和随机选号几乎一样。</p>
   <div class="filters">
     <label>年份 <select id="yr"></select></label>
     <label>只看 <select id="srcf"><option value="all">全部</option><option value="p">有前瞻存档的期次</option></select></label>
@@ -279,6 +283,12 @@ section.first{border-top:0}
   <div id="trn"></div>
 </section>
 
+<section id="qimen-sec">
+  <h2>奇门检验</h2>
+  <p>每期开奖时间固定在 21:15，属于亥时。按开奖时刻起奇门局（转盘奇门，拆补法），2003 年以来共出现 <span id="qk"></span> 种不同的局，每种局平均出现约 40 次。先不管怎么从盘里取数，直接检验同一种局下开出的号码是否更集中。如果号码和局无关，任何取数规则都不可能跑赢随机。</p>
+  <div id="qm"></div>
+</section>
+
 <section id="method">
   <h2>方法与局限</h2>
   <p>数据来自 500 彩票网历史开奖表，共 <span id="nd"></span> 期，包括开奖号码、销售额，以及一、二等奖的注数。模型包括热号频率、冷号遗漏、逻辑回归和梯度提升树，特征有多窗口出现频率、遗漏期数、上期是否开出和号码本身。</p>
@@ -307,6 +317,7 @@ const MODELS = [
   { key: "official", name: "正式模型", tag: "预注册", dir: "predictions", desc: "逻辑回归，特征含出现频率、遗漏期数、上期号码和号码大小。2019 年前选定，之后不再修改。" },
   { key: "control", name: "对照模型", tag: "", dir: "predictions/control", desc: "同一个逻辑回归，去掉号码大小特征，用来检验正式模型偏向小号有没有用。" },
   { key: "trend", name: "走势模型", tag: "", dir: "predictions/trend", desc: "用 10 期均线预测和值、跨度、奇偶和大小，从 110 万种组合中挑出最贴合的一注。" },
+  { key: "qimen", name: "奇门模型", tag: "", dir: "predictions/qimen", desc: "按开奖时刻（亥时）起奇门局，转盘奇门、拆补法。按门、星、神、三奇给九宫打分，号码按尾数归宫取数。" },
 ];
 const ballGrid = (probs, base, pos, neg) => probs.map((p, i) => {
   const n = i + 1, cls = pos.includes(n) ? "pos" : neg.includes(n) ? "neg" : "";
@@ -325,9 +336,9 @@ function decode(s) {
 function history(H, D) {
   const rows = H.rows.map(r => {
     const draw = decode(r[2] + "0".repeat(30)), reds = draw.pos, blue = draw.pb;
-    const ms = [3, 4, 5].map((j, k) => {
+    const ms = MODELS.map((_, k) => 3 + k).map((j, k) => {
       const P = decode(r[j]);
-      return { ...P, src: r[6][k], ph: P.pos.filter(n => reds.includes(n)).length, nh: P.neg.filter(n => reds.includes(n)).length,
+      return { ...P, src: r[3 + MODELS.length][k], ph: P.pos.filter(n => reds.includes(n)).length, nh: P.neg.filter(n => reds.includes(n)).length,
         bh: P.pb === blue, bx: P.nb.includes(blue) };
     });
     return { issue: r[0], date: r[1], reds, blue, ms };
@@ -384,7 +395,7 @@ function history(H, D) {
     cur = rows.filter(r => (q ? (r.issue.includes(q) || r.date.includes(q)) : r.date.startsWith(y)) && (sf === "all" || r.ms.some(m => m.src === "p")));
     $("#yr").disabled = !!q;
     const label = q ? `搜索“${q}”` : `${y} 年`;
-    $("#yr-sum").innerHTML = cur.length ? `<div class="muted">${label}，共 ${cur.length} 期，三个模型的平均成绩：</div><div class="ys">${MODELS.map((m, k) => {
+    $("#yr-sum").innerHTML = cur.length ? `<div class="muted">${label}，共 ${cur.length} 期，各模型的平均成绩：</div><div class="ys">${MODELS.map((m, k) => {
       const a = agg(cur, k); return `<div><b>${m.name}</b><span>正向 <i class="num">${a.ph.toFixed(2)}</i></span><span>误杀 <i class="num">${a.nh.toFixed(2)}</i></span><span>蓝球 <i class="num">${pct(a.bh)}</i></span></div>`;
     }).join("")}<div class="rand"><b>随机</b><span>正向 <i class="num">1.09</i></span><span>误杀 <i class="num">1.82</i></span><span>蓝球 <i class="num">6.3%</i></span></div></div>` : `<div class="empty">没有找到匹配的期次。</div>`;
     paint(true);
@@ -404,14 +415,15 @@ fetch("data.json").then(r => r.json()).then(render).catch(() => {
 function render(D) {
   $("#upd").textContent = new Date(D.updated_at).toLocaleString("zh-CN");
   $("#nd").textContent = fmt(D.audit.n);
-  const nexts = { official: D.next, control: D.control_next, trend: D.trend_next };
+  const nexts = { official: D.next, control: D.control_next, trend: D.trend_next, qimen: D.qimen_next };
   const N = D.next, lastBlue = D.recent[0].blue;
   $("#next-title").innerHTML = `下一期预测 <span class="num">第 ${N.issue} 期</span>`;
   $("#next-meta").textContent = `${zh(N.draw_date)}${wk(N.draw_date)}开奖，使用截至第 ${N.data_through} 期的数据`;
   $("#models").innerHTML = MODELS.map(m => {
     const X = nexts[m.key]; if (!X) return "";
     const P = X.picks;
-    const extra = m.key === "trend" && X.targets ? `<p class="mnote">本期目标：和值 ${X.targets["和值"].toFixed(0)}，跨度 ${X.targets["跨度"].toFixed(0)}，奇数 ${X.targets["奇数个数"].toFixed(1)} 个，大号 ${X.targets["大号个数"].toFixed(1)} 个</p>` : "";
+    const qx = m.key === "qimen" && X.chart ? `<p class="mnote">本期${X.chart.term}${X.chart.yuan}元，${X.chart.yang ? "阳" : "阴"}遁${X.chart.ju}局，${X.chart.day}日${X.chart.hour}时，值符${X.chart.zhifu}，值使${X.chart.zhishi}。</p>${qgrid(X.chart.cells)}` : "";
+    const extra = qx + (m.key === "trend" && X.targets ? `<p class="mnote">本期目标：和值 ${X.targets["和值"].toFixed(0)}，跨度 ${X.targets["跨度"].toFixed(0)}，奇数 ${X.targets["奇数个数"].toFixed(1)} 个，大号 ${X.targets["大号个数"].toFixed(1)} 个</p>` : "");
     return `<article class="model">
       <header><h3>${m.name}</h3>${m.tag ? `<span class="tag">${m.tag}</span>` : ""}</header>
       <p class="mdesc">${m.desc}</p>
@@ -488,6 +500,39 @@ function render(D) {
     <p class="muted" style="font-size:14px">一等奖注数的方差是均值的 ${A.first_dispersion.toFixed(1)} 倍，中位数只有期望值的 ${(A.first_median_ratio * 100).toFixed(0)}%，但总量与期望值吻合。这说明大部分期次中奖的人偏少，少数期次开出热门号后中奖注数暴涨，比如 2019052 期一期开出 153 注。这是彩民扎堆投注的特征。如果是刻意挑选冷门组合，总量会明显偏低。</p>`;
 
   if (D.trend_series) trendSection(D.trend_series, D.trend_backtest);
+  if (D.qimen_test) qimenSection(D.qimen_test, D.qimen_next);
+}
+
+function qgrid(cells) {
+  return `<div class="qg" aria-label="本期奇门九宫盘">${cells.map(c => c.p === 5
+    ? `<div><b>${c.name}</b><br><span class="muted">地 ${c.earth}，寄坤二</span></div>`
+    : `<div class="${c.score > 0 ? "good" : c.score < 0 ? "bad" : ""}"><b>${c.name}</b><span class="s">${c.score > 0 ? "+" : ""}${c.score}</span><br>${c.god} ${c.star}<br>${c.door} ${c.heaven}/${c.earth}</div>`).join("")}</div>`;
+}
+
+function qimenSection(Q, X) {
+  $("#qk").textContent = Q.n_keys;
+  const g = Q.groups, L = Q.learned, R = Q.rule;
+  $("#qm").innerHTML = `
+    <h3>号码和局有没有关系</h3>
+    <div class="tbl"><table><thead><tr><th>分组方式</th><th>组数</th><th>红球 p</th><th>蓝球 p</th></tr></thead><tbody>
+      ${g.map(x => `<tr><td>${x.name}</td><td class="num">${x.k}</td><td class="num ${x.red.p < 0.05 ? "sig" : "ns"}">${pv(x.red.p)}</td><td class="num ${x.blue.p < 0.05 ? "sig" : "ns"}">${pv(x.blue.p)}</td></tr>`).join("")}
+    </tbody></table></div>
+    <p class="muted" style="font-size:14px">置换检验，2000 次随机打乱。p 越小，说明号码分布越依赖于局。</p>
+    <p><b>红球与局无关。</b>四种分组方式的 p 值都远大于 0.05。</p>
+    <p><b>蓝球在"阴阳遁 + 局数"分组下出现了一个显著信号</b>，换用保留时间顺序的检验后依然显著。但它很不稳定：用 2003–2014 年学到的"每局偏好哪些蓝球"去预测 2015 年以后，结果比随机还差；前后两段各局的蓝球偏好几乎不相关（相关系数 0.09，p = 0.07）。逐期滚动学习的结果如下，学到的东西用不到下一期：</p>
+    <div class="verdict">
+      <div class="v"><b>${L.top6.toFixed(3)} / 1.091</b><span>按同局历史频率选 6 个红球，平均命中</span></div>
+      <div class="v"><b>${pct(L.b1, 2)} / 6.25%</b><span>按同局历史频率选蓝球，命中率</span></div>
+      <div class="v"><b>${L.blue_gain >= 0 ? "+" : ""}${(L.blue_gain * 1000).toFixed(1)}‰</b><span>蓝球对数似然相对随机的变化，负值表示更差</span></div>
+    </div>
+    <h3>预注册取数规则的回测（${fmt(R.n)} 期）</h3>
+    <p>取数规则在跑检验之前就写定，并提交到 GitHub 存档：九宫按门、星、神、三奇打分，号码按尾数归宫。开门、休门、生门各 +1，死门、惊门、伤门各 −1，吉星、吉神、三奇加分，凶星、凶神减分。</p>
+    <div class="verdict">
+      <div class="v"><b>${R.pos.toFixed(3)} / 1.091</b><span>正向红球平均命中，模型对随机</span></div>
+      <div class="v"><b>${R.neg.toFixed(3)} / 1.818</b><span>反向红球平均误杀，越少越好</span></div>
+      <div class="v"><b>${pct(R.blue, 2)} / 6.25%</b><span>蓝球命中率，p = ${pv(R.blue_p)}，不显著</span></div>
+    </div>
+    <p style="margin-top:16px">奇门模型从 2026140 期起和其他三个模型一起前瞻存档，结果见"历史成绩"。</p>`;
 }
 
 function trendSection(T, bt) {
