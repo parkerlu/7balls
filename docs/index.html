@@ -143,6 +143,9 @@ section.first{border-top:0}
 .qg div{background:var(--bg);border-radius:6px;padding:5px 7px}
 .qg b{font-weight:600}.qg .s{float:right;font:600 14px/1.2 "Barlow Condensed",sans-serif}
 .qg .good .s{color:var(--good)}.qg .bad .s{color:var(--warn)}
+.qg .picked{box-shadow:inset 0 0 0 1px var(--base)}
+.qg .qr,.qg .qb{display:block;margin-top:3px;font-weight:600;font-variant-numeric:tabular-nums}
+.qg .qr{color:var(--red)}.qg .qb{color:var(--blue)}
 .copy{font-size:13px;line-height:1.6;color:var(--ink);background:var(--blue-soft);border-radius:8px;padding:8px 10px;margin:10px 0 0}
 .mnote{font-size:13px;color:var(--muted);margin:10px 0 0}
 .lbl{font-size:13px;color:var(--muted);margin:12px 0 6px}
@@ -232,7 +235,7 @@ section.first{border-top:0}
 <section id="next" class="first">
   <div class="sec-head"><h2 id="next-title">下一期预测</h2><span class="muted" id="next-meta"></span></div>
   <div class="models" id="models"><div class="empty">正在读取数据…</div></div>
-  <details class="probs"><summary>查看每个号码的概率</summary>
+  <details class="probs"><summary>查看每个号码的模型概率与奇门排名</summary>
     <div class="seg" id="prob-tabs" role="tablist"></div>
     <div id="prob-grid"></div>
   </details>
@@ -317,7 +320,7 @@ const MODELS = [
   { key: "official", name: "正式模型", tag: "预注册", dir: "predictions", desc: "逻辑回归，特征含出现频率、遗漏期数、上期号码和号码大小。2019 年前选定，之后不再修改。" },
   { key: "control", name: "对照模型", tag: "", dir: "predictions/control", desc: "同一个逻辑回归，去掉号码大小特征，用来检验正式模型偏向小号有没有用。" },
   { key: "trend", name: "走势模型", tag: "", dir: "predictions/trend", desc: "用 10 期均线预测和值、跨度、奇偶和大小，从 110 万种组合中挑出最贴合的一注。" },
-  { key: "qimen", name: "奇门模型", tag: "", dir: "predictions/qimen", desc: "按开奖时刻（亥时）起奇门局，转盘奇门、拆补法。按门、星、神、三奇给九宫打分，号码按尾数归宫取数。" },
+  { key: "qimen", name: "奇门模型", tag: "", dir: "predictions/qimen", desc: "按北京时间 21:15 起局，用转盘奇门拆补法。按门、星、神、三奇给九宫打分，号码每隔 9 个归入同一宫。" },
 ];
 const ballGrid = (probs, base, pos, neg) => probs.map((p, i) => {
   const n = i + 1, cls = pos.includes(n) ? "pos" : neg.includes(n) ? "neg" : "";
@@ -422,14 +425,14 @@ function render(D) {
   $("#models").innerHTML = MODELS.map(m => {
     const X = nexts[m.key]; if (!X) return "";
     const P = X.picks;
-    const qx = m.key === "qimen" && X.chart ? `<p class="mnote">本期${X.chart.term}${X.chart.yuan}元，${X.chart.yang ? "阳" : "阴"}遁${X.chart.ju}局，${X.chart.day}日${X.chart.hour}时，值符${X.chart.zhifu}，值使${X.chart.zhishi}。</p>${qgrid(X.chart.cells)}` : "";
+    const qx = m.key === "qimen" && X.chart ? `<p class="mnote">本期${X.chart.term}${X.chart.yuan}元，${X.chart.yang ? "阳" : "阴"}遁${X.chart.ju}局，${X.chart.day}日${X.chart.hour}时，值符${X.chart.zhifu}，值使${X.chart.zhishi}。</p>${qgrid(X.chart.cells, P)}` : "";
     const extra = qx + (m.key === "trend" && X.targets ? `<p class="mnote">本期目标：和值 ${X.targets["和值"].toFixed(0)}，跨度 ${X.targets["跨度"].toFixed(0)}，奇数 ${X.targets["奇数个数"].toFixed(1)} 个，大号 ${X.targets["大号个数"].toFixed(1)} 个</p>` : "");
     return `<article class="model">
       <header><h3>${m.name}</h3>${m.tag ? `<span class="tag">${m.tag}</span>` : ""}</header>
       <p class="mdesc">${m.desc}</p>
       <div class="lbl">正向选号</div>
       <div class="chips">${P.pos_red.map(n => chip(n, "r")).join("")}${chip(P.pos_blue, "b")}</div>
-      ${m.key !== "trend" && P.pos_blue === lastBlue ? `<p class="copy">蓝球 ${p2(P.pos_blue)} 就是照抄上期蓝球，回测中 98% 的期次都这样选。蓝球没有规律，照抄、固定押一个号或随便选，命中率都在 6.25% 左右。</p>` : ""}
+      ${m.key === "official" && P.pos_blue === lastBlue ? `<p class="copy">蓝球 ${p2(P.pos_blue)} 与上期相同。回测中，正式模型约有 98% 的期次选了上期蓝球。</p>` : ""}
       <div class="lbl">反向排除</div>
       <div class="chips">${P.neg_red.map(n => chip(n, "nr")).join("")}</div>
       <div class="chips" style="margin-top:6px">${P.neg_blue.map(n => chip(n, "nb")).join("")}</div>
@@ -438,10 +441,19 @@ function render(D) {
     </article>`;
   }).join("");
 
-  // 概率详情 (三模型切换)
+  // 奇门模型的权重只编码名次。
   const showProb = key => {
     const X = nexts[key], P = X.picks;
     $("#prob-tabs").querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", b.dataset.k === key));
+    if (key === "qimen") {
+      const ranked = (weights, top, color) => weights.map((w, i) => ({w, n: i + 1}))
+        .sort((a, b) => b.w - a.w).map(({n}, i) => chip(n, i < top ? color : "dim")).join("");
+      $("#prob-grid").innerHTML = `
+        <p class="mnote">从左到右按宫分降序排列，实心球为入选号码。排名只用于取数，不代表中奖概率。</p>
+        <h3>红球前 6 名入选</h3><div class="chips">${ranked(X.red, 6, "r")}</div>
+        <h3>蓝球第 1 名入选</h3><div class="chips">${ranked(X.blue, 1, "b")}</div>`;
+      return;
+    }
     $("#prob-grid").innerHTML = `
       <div class="legend" style="margin:12px 0 4px"><span><i class="sw" style="background:var(--red)"></i>正向选号</span><span><i class="sw" style="border:2px dashed var(--base)"></i>反向排除</span><span>球下短条：相对随机基线的偏离</span></div>
       <h3>红球，基线 ${pct(6 / 33)}</h3><div class="balls red">${ballGrid(X.red, 6 / 33, P.pos_red, P.neg_red)}</div>
@@ -503,10 +515,17 @@ function render(D) {
   if (D.qimen_test) qimenSection(D.qimen_test, D.qimen_next);
 }
 
-function qgrid(cells) {
-  return `<div class="qg" aria-label="本期奇门九宫盘">${cells.map(c => c.p === 5
-    ? `<div><b>${c.name}</b><br><span class="muted">地 ${c.earth}，寄坤二</span></div>`
-    : `<div class="${c.score > 0 ? "good" : c.score < 0 ? "bad" : ""}"><b>${c.name}</b><span class="s">${c.score > 0 ? "+" : ""}${c.score}</span><br>${c.god} ${c.star}<br>${c.door} ${c.heaven}/${c.earth}</div>`).join("")}</div>`;
+function qgrid(cells, picks) {
+  return `<div class="qg" aria-label="本期奇门九宫盘与入选号码">${cells.map(c => {
+    const here = n => (n - 1) % 9 + 1 === c.p;
+    const reds = picks.pos_red.filter(here), blue = here(picks.pos_blue);
+    const detail = c.p === 5 ? `地 ${c.earth}，寄坤二` : `${c.god} ${c.star}<br>${c.door} ${c.heaven}/${c.earth}`;
+    return `<div class="${c.score > 0 ? "good" : c.score < 0 ? "bad" : ""} ${reds.length || blue ? "picked" : ""}">
+      <b>${c.name}</b><span class="s">${c.score > 0 ? "+" : ""}${c.score}</span><br>${detail}
+      ${reds.length ? `<span class="qr">红 ${reds.map(p2).join(" ")}</span>` : ""}
+      ${blue ? `<span class="qb">蓝 ${p2(picks.pos_blue)}</span>` : ""}
+    </div>`;
+  }).join("")}</div>`;
 }
 
 function qimenSection(Q, X) {
@@ -526,7 +545,7 @@ function qimenSection(Q, X) {
       <div class="v"><b>${L.blue_gain >= 0 ? "+" : ""}${(L.blue_gain * 1000).toFixed(1)}‰</b><span>蓝球对数似然相对随机的变化，负值表示更差</span></div>
     </div>
     <h3>预注册取数规则的回测（${fmt(R.n)} 期）</h3>
-    <p>取数规则在跑检验之前就写定，并提交到 GitHub 存档：九宫按门、星、神、三奇打分，号码按尾数归宫。开门、休门、生门各 +1，死门、惊门、伤门各 −1，吉星、吉神、三奇加分，凶星、凶神减分。</p>
+    <p>号码从一宫排到九宫后循环，例如 01、10、19、28 都归坎一宫。中五宫取坤二宫的分数。开门、休门、生门各 +1，死门、惊门、伤门各 −1，再加上星、神与三奇的分数。宫分相同时，优先取尾数与时干序号相符的号码，再按日干支序循环排列。红球取前 6 名，蓝球取第 1 名。</p>
     <div class="verdict">
       <div class="v"><b>${R.pos.toFixed(3)} / 1.091</b><span>正向红球平均命中，模型对随机</span></div>
       <div class="v"><b>${R.neg.toFixed(3)} / 1.818</b><span>反向红球平均误杀，越少越好</span></div>
